@@ -140,16 +140,17 @@ Notes:
 
 ---
 
-## 📸 Screenshots / GIFs
+## 📸 Screenshots
 
-(Place screenshots or GIFs here after you run the app.)
+<p align="center">
+  <img src="screenshots/photo_2025-09-10_19-37-09.jpg" width="250" height="500" />
+  <img src="screenshots/photo_2025-09-10_19-37-04.jpg" width="250" height="500" />
+  <img src="screenshots/photo_2025-09-10_19-37-17.jpg" width="250" height="500" />
+  <img src="screenshots/photo_2025-09-10_19-37-19.jpg" width="250" height="500" />
+  <img src="screenshots/photo_2025-09-10_19-37-21.jpg" width="250" height="500" />
+  <img src="screenshots/photo_2025-09-10_19-37-24.jpg" width="250" height="500" />
+</p>
 
-- `screenshots/photo_2025-09-10_19-37-09.jpg`
-- `screenshots/photo_2025-09-10_19-37-04.jpg`
-- `screenshots/photo_2025-09-10_19-37-17.jpg`
-- `screenshots/photo_2025-09-10_19-37-19.jpg`
-- `screenshots/photo_2025-09-10_19-37-21.jpg`
-- `screenshots/photo_2025-09-10_19-37-24.jpg`
 ---
 
 ## ⏱ Time taken
