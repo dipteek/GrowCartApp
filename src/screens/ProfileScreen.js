@@ -1,4 +1,4 @@
-import React, {Alert} from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,15 @@ import {
   ScrollView,
   StatusBar,
   Image,
+  Alert,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@react-native-vector-icons/ionicons';
 import {useAuth} from '../context/AuthContext';
+import { useIsFocused } from '@react-navigation/native';
 
 const ProfileScreen = ({navigation}) => {
   const {user, logout} = useAuth();
+    const isFocused = useIsFocused();
 
   const handleLogout = () => {
     Alert.alert(
@@ -38,9 +41,17 @@ const ProfileScreen = ({navigation}) => {
     );
   };
 
-  const handleMenuPress = (item) => {
-    Alert.alert('Coming Soon', `${item} feature will be available soon!`);
+//   const handleMenuPress = (item) => {
+//     Alert.alert('Coming Soon', `${item} feature will be available soon!`);
+    
+//   };
+
+   const handleMenuPress = (item) => {
+    if (isFocused) {
+      Alert.alert('Coming Soon', `${item} feature will be available soon!`);
+    }
   };
+
 
   const MenuItem = ({icon, title, subtitle, onPress, isLogout = false}) => (
     <TouchableOpacity style={styles.menuItem} onPress={onPress}>

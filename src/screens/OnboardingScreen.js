@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     width: '100%',
-    height: '75%',
+    height: '99%',
     position: 'absolute',
     top: 0,
   },

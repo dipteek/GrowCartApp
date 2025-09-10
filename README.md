@@ -1,97 +1,196 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# GlowCart — Beauty E-commerce (React Native CLI)
 
-# Getting Started
+**Project:** GlowCart — Minimal cosmetics e-commerce app built with React Native CLI.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+> This repository contains a starter implementation for the GlowCart assignment: onboarding, auth screens, product list, product detail, and profile screens. It consumes `https://dummyjson.com/products` and adapts the results to look like cosmetic products.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🔖 Project Overview
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+GlowCart is a minimal e-commerce mobile app built using **React Native (CLI)**. The goal is to replicate the provided UI and demonstrate clean architecture, reusable components, and a smooth UX while fetching product data from DummyJSON.
 
-```sh
-# Using npm
-npm start
+This project includes:
+- Onboarding, Login, Register screens
+- Product list 
+- Product details screen with Add to Bag
+- Profile screen with mock user info & settings
+- Context API for state management
+- Reusable components (ProductCard)
 
-# OR using Yarn
-yarn start
+---
+
+## 🧰 Tech Stack
+
+- React Native (React Native CLI)
+- React Navigation (v6)
+- Context API for global state (auth & cart)
+- Axios for API calls
+- FlatList for product lists
+- StyleSheet API for styling
+
+Optional / recommended dev tools:
+- Android Studio (emulator) or real Android device
+- Xcode (macOS) to run iOS
+
+---
+
+## 📁 Folder / File Structure (suggested)
+
+```
+GlowCart/
+├─ android/
+├─ ios/
+├─ src/
+│  ├─ components/
+│  │  ├─ ProductCard.js
+│  ├─ context/
+│  │  ├─ AuthContext.js
+│  │  └─ CartContext.js
+│  ├─ screens/
+│  │  ├─ OnboardingScreen.js
+│  │  ├─ LoginScreen.js
+│  │  ├─ RegisterScreen.js
+│  │  ├─ HomeScreen.js
+│  │  ├─ ProductDetailsScreen.js
+│  │  └─ ProfileScreen.js
+│  ├─ navigation/
+│  │  └─ MainTabNavigator.js
+│  ├─ services/
+│  │  └─ api.js
+├─ App.js
+├─ package.json
+└─ README.md
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Setup Instructions (Windows / macOS / Linux)
 
-### Android
+> These instructions assume you are using React Native CLI (not Expo).
 
-```sh
-# Using npm
-npm run android
+### Prerequisites
+- Node.js (16+ recommended)
+- npm or yarn
+- Java JDK 11 or later
+- Android Studio (with Android SDK and emulator) or a physical Android device
+- (macOS only) Xcode for iOS builds
 
-# OR using Yarn
-yarn android
+### 1) Clone
+
+```bash
+git clone <https://github.com/dipteek/GrowCartApp.git> GlowCart
+cd GlowCart
 ```
 
-### iOS
+### 2) Install dependencies
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm install
+# or
+# yarn install
 ```
 
-Then, and every time you update your native dependencies, run:
+### 3) Android: start metro & run
 
-```sh
-bundle exec pod install
+Start Metro bundler (in project root):
+```bash
+npx react-native start
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+In another terminal, build and run on Android (emulator or connected device):
+```bash
+npx react-native run-android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+If you hit ADB installation issues, try **adb devices** to verify connection, or run `cd android && ./gradlew clean` then `npx react-native run-android`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### 4) iOS (macOS only)
 
-## Step 3: Modify your app
+```bash
+cd ios
+pod install
+cd ..
+npx react-native run-ios
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🔌 API
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+All product data comes from:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```
+https://dummyjson.com/products
+```
 
-## Congratulations! :tada:
+Notes:
+- The DummyJSON products list contains a mixture of categories. The app filters/mimics cosmetic-like items using product title and category heuristics. You can override mapping in `services/api.js`.
+- For UI-only Google/Apple/Facebook buttons, no OAuth flow is implemented.
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 🧩 Implementation Notes
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **Navigation:** React Navigation with a simple stack and auth flow.
+- **State:** Context API used for `AuthContext` (mocked auth) and `CartContext` (add/remove items).
+- **Product list:** Home uses `FlatList` with `ProductCard` component.
+- **Forms:** Basic form validation on Register (passwords match) and Login (non-empty). No real backend auth.
+- **Images:** Product images come from DummyJSON `thumbnail` / `images` fields.
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 📸 Screenshots / GIFs
 
-# Learn More
+(Place screenshots or GIFs here after you run the app.)
 
-To learn more about React Native, take a look at the following resources:
+- `screenshots/photo_2025-09-10_19-37-09.jpg`
+- `screenshots/photo_2025-09-10_19-37-04.jpg`
+- `screenshots/photo_2025-09-10_19-37-17.jpg`
+- `screenshots/photo_2025-09-10_19-37-19.jpg`
+- `screenshots/photo_2025-09-10_19-37-21.jpg`
+- `screenshots/photo_2025-09-10_19-37-24.jpg`
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## ⏱ Time taken
+
+Approximate time to build the starter project and UI: **4–8 hours** (varies depending on polishing, animations, and platform debugging).
+
+---
+
+## ✅ Assumptions
+
+- This is a demonstration project — authentication is mocked/stored locally (AsyncStorage) and not production-ready.
+- Payment/checkout flow is out of scope.
+- Reviews and order history are mocked.
+- You are using React Native CLI (not Expo). If you prefer Expo, let me know and I can convert the setup.
+
+---
+
+## ⚠ Known issues / Caveats
+
+- Some DummyJSON products are not cosmetics — the app filters but not perfectly.
+- On Windows, ADB connection issues can cause install failure (`An established connection was aborted by the software in your host machine`). Use `adb kill-server` / `adb start-server` and check firewall settings.
+- Large image loads may cause jank on lower-end devices — consider FastImage or caching for production.
+
+---
+
+## 🔭 Next steps / Suggestions
+
+- Add TypeScript for better dev DX and type safety.
+- Add pagination for large product lists.
+- Implement proper OAuth for social logins (Google / Apple) if required.
+- Add unit tests & E2E tests (Detox).
+
+---
+
+## 📂 Deliverables included (suggested)
+
+- `src` folder with screens, components, context, and navigation
+- `App.js` bootstrapping auth provider and navigation
+- `README.md` (this file)
+
+---
+
+If you'd like, I can now generate the full `src/` code files (components, contexts, screens, navigation and `App.js`) in the project — tell me to **generate the app code** and I will create the files for you.
+

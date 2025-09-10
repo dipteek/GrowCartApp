@@ -8,8 +8,8 @@ import {
   StatusBar,
   Image,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-
+//import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from '@react-native-vector-icons/ionicons';
 const WishlistScreen = ({navigation}) => {
   // Mock wishlist data - in real app, this would come from context/redux
   const [wishlistItems, setWishlistItems] = useState([
