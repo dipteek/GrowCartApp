@@ -149,7 +149,7 @@ const RegisterScreen = ({navigation}) => {
         <TouchableOpacity
           style={styles.loginLink}
           onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.loginText}>Already a Member? Log In</Text>
+          <Text style={styles.loginText}>Already a Member?<Text style={{ color: '#B84953' }}>  Log In</Text></Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: '#F1B0B0',
-    paddingTop: 60,
+    paddingTop: 89,
     paddingBottom: 30,
     paddingHorizontal: 24,
     borderBottomLeftRadius: 42,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     paddingHorizontal: 27,
-    paddingTop: 40,
+    paddingTop: 65,
   },
   inputContainer: {
     position: 'relative',
@@ -239,6 +239,7 @@ const styles = StyleSheet.create({
   loginLink: {
     alignSelf: 'center',
     marginBottom: 30,
+    
   },
   loginText: {
     fontFamily: 'Inter-Regular',

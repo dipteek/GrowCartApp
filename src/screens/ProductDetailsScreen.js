@@ -8,14 +8,15 @@ import {
   TouchableOpacity,
   StatusBar,
   Alert,
+  SafeAreaView,
 } from 'react-native';
+//import Icon from 'react-native-vector-icons/Ionicons';
 import Icon from '@react-native-vector-icons/ionicons';
 import {useCart} from '../context/CartContext';
 
 const ProductDetailsScreen = ({navigation, route}) => {
   const {product} = route.params;
   const {addToCart} = useCart();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const handleAddToBag = () => {
     addToCart(product);
@@ -30,7 +31,7 @@ const ProductDetailsScreen = ({navigation, route}) => {
         {
           text: 'View Bag',
           onPress: () => {
-            // Navigate to cart/bag screen (to be implemented)
+            // Navigate to cart/bag screen
           },
         },
       ]
@@ -40,24 +41,24 @@ const ProductDetailsScreen = ({navigation, route}) => {
   const renderStars = (rating) => {
     const stars = [];
     const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 !== 0;
+    const hasHalfStar = rating % 1 >= 0.5;
 
     for (let i = 0; i < fullStars; i++) {
       stars.push(
-        <Icon key={`full-${i}`} name="star" size={16} color="#FFD700" />
+        <Icon key={`full-${i}`} name="star" size={20} color="#000000" />
       );
     }
 
     if (hasHalfStar) {
       stars.push(
-        <Icon key="half" name="star-half" size={16} color="#FFD700" />
+        <Icon key="half" name="star-half" size={20} color="#000000" />
       );
     }
 
     const emptyStars = 5 - Math.ceil(rating);
     for (let i = 0; i < emptyStars; i++) {
       stars.push(
-        <Icon key={`empty-${i}`} name="star-outline" size={16} color="#D3D3D3" />
+        <Icon key={`empty-${i}`} name="star-outline" size={20} color="#000000" />
       );
     }
 
@@ -71,7 +72,7 @@ const ProductDetailsScreen = ({navigation, route}) => {
       email: 'eleanor.collins@gmail.com',
       rating: 2,
       comment: 'Would not recommend...',
-      avatar: null,
+      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face',
     },
     {
       id: 2,
@@ -79,18 +80,24 @@ const ProductDetailsScreen = ({navigation, route}) => {
       email: 'lucas.gordon@gmail.com',
       rating: 3,
       comment: 'Very satisfied!',
-      avatar: null,
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
     },
   ];
 
   return (
-    <View style={styles.container}>
-      <StatusBar backgroundColor="#F5F5F5" barStyle="dark-content" />
+    <SafeAreaView style={styles.container}>
+      <StatusBar backgroundColor="#F5E6E0" barStyle="dark-content" />
       
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Product Image */}
         <View style={styles.imageContainer}>
-          <Image source={{uri: product.thumbnail}} style={styles.productImage} />
+          <Image 
+            source={{
+              uri: product.thumbnail || 'https://cdn.dummyjson.com/products/images/beauty/Essence%20Mascara%20Lash%20Princess/1.png'
+            }} 
+            style={styles.productImage} 
+            resizeMode="contain"
+          />
           
           {/* Header Icons */}
           <TouchableOpacity
@@ -104,28 +111,33 @@ const ProductDetailsScreen = ({navigation, route}) => {
           </TouchableOpacity>
         </View>
 
-        {/* Buttons Row */}
-        <View style={styles.buttonsRow}>
+        {/* Action Buttons Row */}
+        <View style={styles.actionButtons}>
           <TouchableOpacity style={styles.viewSimilarButton}>
             <Text style={styles.viewSimilarText}>View Similar</Text>
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.shareButton}>
-            <Icon name="share-outline" size={24} color="#4B4B4B" />
+            <Icon name="share-outline" size={24} color="#666666" />
           </TouchableOpacity>
         </View>
 
         {/* Product Info */}
         <View style={styles.productInfo}>
-          <Text style={styles.productTitle}>{product.title}</Text>
-          <Text style={styles.productDescription}>{product.description}</Text>
+          <Text style={styles.productTitle}>
+            {product.title || 'Essence Mascara Lash Princess'}
+          </Text>
+          
+          <Text style={styles.productDescription}>
+            {product.description || 'The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long lasting and cruelty free formula'}
+          </Text>
 
           {/* Rating */}
-          <View style={styles.ratingContainer}>
+          <View style={styles.ratingSection}>
             <View style={styles.starsContainer}>
-              {renderStars(product.rating)}
+              {renderStars(product.rating || 2.56)}
             </View>
-            <Text style={styles.ratingText}>{product.rating}/5</Text>
+            <Text style={styles.ratingText}>{product.rating || '2.56'}/5</Text>
           </View>
 
           <View style={styles.divider} />
@@ -133,42 +145,52 @@ const ProductDetailsScreen = ({navigation, route}) => {
           {/* Seller Info */}
           <Text style={styles.sellerText}>Sold by : {product.brand || 'Essence'}</Text>
 
-          {/* Price */}
+          {/* Price Section */}
           <View style={styles.priceSection}>
-            <Text style={styles.currentPrice}>${product.price}</Text>
-            <Text style={styles.originalPrice}>
-              ${(product.price * 1.2).toFixed(2)}
-            </Text>
+            <View style={styles.priceContainer}>
+              <Text style={styles.currentPrice}>${product.price || '9.99'}</Text>
+              <Text style={styles.originalPrice}>
+                ${((product.price || 9.99) * 1.05).toFixed(2)}
+              </Text>
+            </View>
+            
+            <TouchableOpacity style={styles.addToBagButton} onPress={handleAddToBag}>
+              <Text style={styles.addToBagText}>Add to Bag</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
-        {/* Highlights */}
+        {/* Highlights Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Highlights</Text>
           
           <View style={styles.highlightsGrid}>
-            <View style={styles.highlightItem}>
-              <Text style={styles.highlightLabel}>Width</Text>
-              <Text style={styles.highlightValue}>15.14</Text>
+            <View style={styles.highlightColumn}>
+              <View style={styles.highlightItem}>
+                <Text style={styles.highlightLabel}>Width</Text>
+                <Text style={styles.highlightValue}>15.14</Text>
+              </View>
+              
+              <View style={styles.highlightItem}>
+                <Text style={styles.highlightLabel}>Warranty</Text>
+                <Text style={styles.highlightValue}>1 week</Text>
+              </View>
             </View>
             
-            <View style={styles.highlightItem}>
-              <Text style={styles.highlightLabel}>Height</Text>
-              <Text style={styles.highlightValue}>13.08</Text>
-            </View>
+            <View style={styles.verticalDivider} />
             
-            <View style={styles.highlightItem}>
-              <Text style={styles.highlightLabel}>Warranty</Text>
-              <Text style={styles.highlightValue}>1 week</Text>
-            </View>
-            
-            <View style={styles.highlightItem}>
-              <Text style={styles.highlightLabel}>Shipping</Text>
-              <Text style={styles.highlightValue}>In 3-5 business days</Text>
+            <View style={styles.highlightColumn}>
+              <View style={styles.highlightItem}>
+                <Text style={styles.highlightLabel}>Height</Text>
+                <Text style={styles.highlightValue}>13.08</Text>
+              </View>
+              
+              <View style={styles.highlightItem}>
+                <Text style={styles.highlightLabel}>Shipping</Text>
+                <Text style={styles.highlightValue}>In 3-5 business days</Text>
+              </View>
             </View>
           </View>
-          
-          <View style={styles.sectionDivider} />
         </View>
 
         {/* Ratings & Reviews */}
@@ -178,14 +200,18 @@ const ProductDetailsScreen = ({navigation, route}) => {
           {mockReviews.map(review => (
             <View key={review.id} style={styles.reviewCard}>
               <View style={styles.reviewHeader}>
-                <View style={styles.avatar} />
+                <Image 
+                  source={{uri: review.avatar}} 
+                  style={styles.avatar}
+                  defaultSource={require('../assets/img.jpg')} // Add a default avatar
+                />
                 <View style={styles.reviewerInfo}>
                   <Text style={styles.reviewerName}>{review.name}</Text>
                   <Text style={styles.reviewerEmail}>{review.email}</Text>
                 </View>
                 
                 <View style={styles.reviewStars}>
-                  {renderStars(review.rating).slice(0, 5)}
+                  {renderStars(review.rating)}
                 </View>
               </View>
               
@@ -194,47 +220,44 @@ const ProductDetailsScreen = ({navigation, route}) => {
           ))}
         </View>
         
-        <View style={{height: 120}} />
+        <View style={{height: 50}} />
       </ScrollView>
-
-      {/* Fixed Add to Bag Button */}
-      <View style={styles.fixedButtonContainer}>
-        <TouchableOpacity style={styles.addToBagButton} onPress={handleAddToBag}>
-          <Text style={styles.addToBagText}>Add to Bag</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F5E6E0',
   },
+  scrollContent: {
+    paddingBottom: 20,
+  },
+  
+  // Product Image
   imageContainer: {
-    position: 'relative',
     marginHorizontal: 20,
-    marginTop: 60,
+    marginTop: 20,
     height: 400,
-    borderRadius: 16,
+    borderRadius: 20,
+    backgroundColor: '#E8C5D1',
     overflow: 'hidden',
-    backgroundColor: '#FDE8E8',
+    position: 'relative',
   },
   productImage: {
     width: '100%',
     height: '100%',
-    resizeMode: 'contain',
   },
   headerIcon: {
     position: 'absolute',
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius: 20,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
-    top: 16,
+    top: 20,
     shadowColor: '#000',
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.1,
@@ -242,210 +265,202 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   backButton: {
-    left: 16,
+    left: 20,
   },
   cartButton: {
-    right: 16,
+    right: 20,
   },
-  buttonsRow: {
+  
+  // Action Buttons
+  actionButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginHorizontal: 20,
-    marginTop: 16,
+    marginTop: 20,
   },
   viewSimilarButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#E91E63',
-    borderRadius: 20,
+    borderColor: '#C47882',
+    borderRadius: 25,
+    backgroundColor: 'transparent',
   },
   viewSimilarText: {
-    fontFamily: 'Inter-Medium',
-    fontSize: 12,
-    color: '#E91E63',
-    letterSpacing: 0.02,
+    fontSize: 14,
+    color: '#C47882',
+    fontWeight: '500',
   },
   shareButton: {
-    padding: 8,
+    padding: 10,
+    borderRadius: 20,
   },
+  
+  // Product Info
   productInfo: {
-    backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
-    marginTop: 16,
-    padding: 20,
-    borderRadius: 16,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
+    marginTop: 20,
   },
   productTitle: {
-    fontFamily: 'Inter-Bold',
-    fontSize: 18,
-    color: '#333333',
-    marginBottom: 8,
-    lineHeight: 24,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#000000',
+    marginBottom: 12,
+    lineHeight: 32,
   },
   productDescription: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 14,
+    fontSize: 16,
     color: '#666666',
-    marginBottom: 12,
-    lineHeight: 20,
+    lineHeight: 24,
+    marginBottom: 20,
   },
-  ratingContainer: {
+  
+  // Rating
+  ratingSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 20,
   },
   starsContainer: {
     flexDirection: 'row',
-    marginRight: 8,
+    marginRight: 10,
   },
   ratingText: {
-    fontFamily: 'Inter-Medium',
-    fontSize: 14,
-    color: '#333333',
+    fontSize: 18,
+    color: '#000000',
+    fontWeight: '600',
   },
+  
   divider: {
     height: 1,
     backgroundColor: '#E0E0E0',
-    marginVertical: 16,
+    marginVertical: 20,
   },
+  
   sellerText: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 14,
+    fontSize: 16,
     color: '#666666',
-    marginBottom: 16,
+    marginBottom: 20,
   },
+  
+  // Price Section
   priceSection: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: 10,
+  },
+  priceContainer: {
+    flexDirection: 'column',
   },
   currentPrice: {
-    fontFamily: 'Inter-Bold',
-    fontSize: 24,
-    color: '#333333',
-    marginRight: 12,
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#000000',
   },
   originalPrice: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 16,
+    fontSize: 18,
     color: '#999999',
     textDecorationLine: 'line-through',
+    marginTop: 4,
   },
+  addToBagButton: {
+    backgroundColor: '#B85450',
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 25,
+    minWidth: 140,
+    alignItems: 'center',
+  },
+  addToBagText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  
+  // Sections
   section: {
-    backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
-    marginTop: 16,
-    padding: 20,
-    borderRadius: 16,
+    marginTop: 40,
+  },
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#000000',
+    marginBottom: 20,
+  },
+  
+  // Highlights
+  highlightsGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  highlightColumn: {
+    flex: 1,
+  },
+  verticalDivider: {
+    width: 1,
+    backgroundColor: '#E0E0E0',
+    marginHorizontal: 20,
+  },
+  highlightItem: {
+    marginBottom: 24,
+  },
+  highlightLabel: {
+    fontSize: 16,
+    color: '#000000',
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  highlightValue: {
+    fontSize: 16,
+    color: '#666666',
+  },
+  
+  // Reviews
+  reviewCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
     shadowColor: '#000',
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.05,
     shadowRadius: 8,
     elevation: 2,
-  },
-  sectionTitle: {
-    fontFamily: 'Inter-Bold',
-    fontSize: 16,
-    color: '#333333',
-    marginBottom: 16,
-  },
-  highlightsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-  highlightItem: {
-    width: '48%',
-    marginBottom: 16,
-  },
-  highlightLabel: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 12,
-    color: '#999999',
-    marginBottom: 4,
-  },
-  highlightValue: {
-    fontFamily: 'Inter-Medium',
-    fontSize: 14,
-    color: '#333333',
-  },
-  sectionDivider: {
-    height: 1,
-    backgroundColor: '#E0E0E0',
-    marginTop: 8,
-  },
-  reviewCard: {
-    marginBottom: 20,
   },
   reviewHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   avatar: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E0E0E0',
     marginRight: 12,
   },
   reviewerInfo: {
     flex: 1,
   },
   reviewerName: {
-    fontFamily: 'Inter-Medium',
-    fontSize: 14,
-    color: '#333333',
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000000',
     marginBottom: 2,
   },
   reviewerEmail: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 12,
-    color: '#999999',
+    fontSize: 14,
+    color: '#666666',
   },
   reviewStars: {
     flexDirection: 'row',
   },
   reviewComment: {
-    fontFamily: 'Inter-Regular',
-    fontSize: 14,
-    color: '#666666',
-    lineHeight: 20,
-    marginLeft: 52,
-  },
-  fixedButtonContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFFFFF',
-    padding: 20,
-    paddingBottom: 30,
-    borderTopWidth: 1,
-    borderTopColor: '#E0E0E0',
-  },
-  addToBagButton: {
-    backgroundColor: '#E91E63',
-    paddingVertical: 16,
-    borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#E91E63',
-    shadowOffset: {width: 0, height: 4},
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  addToBagText: {
-    fontFamily: 'Inter-Bold',
     fontSize: 16,
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
+    color: '#333333',
+    lineHeight: 22,
   },
 });
 

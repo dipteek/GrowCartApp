@@ -109,12 +109,7 @@ const LoginScreen = ({navigation}) => {
           </Text>
         </TouchableOpacity>
 
-        {/* Register Link */}
-        <TouchableOpacity
-          style={styles.registerLink}
-          onPress={() => navigation.navigate('Register')}>
-          <Text style={styles.registerText}>Not a Member? Register Now</Text>
-        </TouchableOpacity>
+        
 
         {/* Divider */}
         <View style={styles.dividerContainer}>
@@ -142,7 +137,16 @@ const LoginScreen = ({navigation}) => {
             onPress={() => handleSocialLogin('Facebook')}>
             <Icon name="logo-facebook" size={24} color="#1877F2" />
           </TouchableOpacity>
+
+          
         </View>
+
+        {/* Register Link */}
+        <TouchableOpacity
+          style={styles.registerLink}
+          onPress={() => navigation.navigate('Register')}>
+          <Text style={styles.registerText}>Not a Member?<Text style={{ color: '#B84953' }}> Register Now</Text></Text>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -250,6 +254,7 @@ const styles = StyleSheet.create({
   registerLink: {
     alignSelf: 'center',
     marginBottom: 30,
+    marginTop:38
   },
   registerText: {
     fontFamily: 'Inter-Regular',
